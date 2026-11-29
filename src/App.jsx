@@ -16,13 +16,13 @@ import {
   Menu,
   MenuItem,
   Snackbar,
+  SvgIcon,
   ThemeProvider,
   Toolbar,
   Typography,
   createTheme,
 } from '@mui/material';
 import {
-  AutorenewRounded,
   CalendarMonthOutlined,
   CheckRounded,
   LogoutRounded,
@@ -236,7 +236,22 @@ function App() {
         <Container maxWidth={false} sx={{ maxWidth: 1180 }}>
           <Toolbar disableGutters className="app-toolbar">
             <Box component="button" className="app-logo" onClick={showDashboard} aria-label={user ? 'SubSave dashboard' : 'SubSave home'}>
-              <Box className="app-logo-mark"><AutorenewRounded sx={{ fontSize: 22 }} /></Box>
+              <Box className="app-logo-mark">
+                <SvgIcon viewBox="0 0 28 28" sx={{ fontSize: 27 }}>
+                  <g transform="rotate(29 17.5 11)">
+                    <rect x="12.5" y="3" width="10" height="16" rx="1.2" fill="#a7f3d0" />
+                    <path d="M16 6h3m-3 10h3" stroke="#047857" strokeWidth="1.3" strokeLinecap="round" />
+                    <circle cx="17.5" cy="11" r="1.8" fill="#047857" />
+                  </g>
+                  <path
+                    d="M5 19.8l3.4-5.4a4.8 4.8 0 0 1 3-1.8l1.8-.4-1.9 4 .9.8 3.6-3.1a1.8 1.8 0 0 1 2.6 2.4l-3.5 4.9a5.7 5.7 0 0 1-3.5 2.3l-4.7 1z"
+                    stroke="#047857"
+                    strokeWidth=".9"
+                    strokeLinejoin="round"
+                  />
+                  <rect x="3" y="18.8" width="3.6" height="7" rx=".7" fill="#6ee7b7" transform="rotate(-16 4.8 22.3)" />
+                </SvgIcon>
+              </Box>
               <Typography
                 variant="h6"
                 component="span"
