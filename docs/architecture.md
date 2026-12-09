@@ -18,11 +18,12 @@ Vite proxies `/api` requests from React to Spring Boot. `AccountController` hand
 registration, login, logout, session restore, and account updates under
 `/api/auth`. `AccountStore` uses `JdbcClient` to run SQL against MySQL.
 
-Migration 002 links credentials and sessions to MySQL account IDs. Passwords
-retain the original scrypt parameters and per-account salt. The browser
-receives an HttpOnly cookie, and MySQL stores the hash of its token. Sessions
-expire after seven days. Signing out revokes the current session, and changing
-an email address or password revokes old sessions for that account.
+Migration 003 stores profile details and one password hash per account. The
+password library makes the hash during registration and checks it at login.
+Spring's built-in HTTP session remembers the signed-in account. The browser
+sends the session cookie on later API requests. Signing out ends that session.
+Changing the email or password signs out other sessions for the same account.
+Restarting Spring ends all active sessions.
 
 ## Dashboard UI
 

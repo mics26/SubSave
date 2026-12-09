@@ -37,8 +37,7 @@ public class SubSaveApplication implements WebMvcConfigurer {
     ApplicationRunner checkDatabase(JdbcClient jdbc) {
         return args -> {
             jdbc.sql("SELECT id FROM accounts LIMIT 0").query(String.class).list();
-            jdbc.sql("SELECT account_id FROM account_credentials LIMIT 0").query(String.class).list();
-            jdbc.sql("SELECT token_hash FROM account_sessions LIMIT 0").query(String.class).list();
+            jdbc.sql("SELECT account_id FROM account_profiles LIMIT 0").query(String.class).list();
             jdbc.sql("SELECT id FROM subscriptions LIMIT 0").query(String.class).list();
         };
     }

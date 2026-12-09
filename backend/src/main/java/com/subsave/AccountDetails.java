@@ -3,18 +3,11 @@ package com.subsave;
 import java.util.LinkedHashMap;
 import java.util.Locale;
 import java.util.Map;
-import java.util.regex.Pattern;
 
 import static com.subsave.RequestFields.text;
 import static com.subsave.RequestFields.trim;
 
 record AccountDetails(String name, String email, String password) {
-    private static final Pattern EMAIL = Pattern.compile(
-        "[^\\p{Zs}\\t\\n\\r\\f\\x0B\\u2028\\u2029\\uFEFF@]+@" +
-            "[^\\p{Zs}\\t\\n\\r\\f\\x0B\\u2028\\u2029\\uFEFF@]+\\." +
-            "[^\\p{Zs}\\t\\n\\r\\f\\x0B\\u2028\\u2029\\uFEFF@]+"
-    );
-
     static AccountDetails forProfile(Map<String, Object> data, boolean requirePassword) {
         Map<String, String> fields = new LinkedHashMap<>();
         String name = trim(text(data, "name"));
@@ -41,7 +34,11 @@ record AccountDetails(String name, String email, String password) {
 
     private static String validateEmail(String rawEmail, Map<String, String> fields) {
         String email = trim(rawEmail).toLowerCase(Locale.ROOT);
-        if (rawEmail.length() > 254 || email.length() > 254 || !EMAIL.matcher(email).matches()) {
+        int at = email.indexOf('@');
+        int dot = email.lastIndexOf('.');
+        boolean hasSpace = email.codePoints().anyMatch(c -> Character.isWhitespace(c) || Character.isSpaceChar(c) || c == '\uFEFF');
+        boolean hasAddressParts = at > 0 && at == email.lastIndexOf('@') && dot > at + 1 && dot < email.length() - 1;
+        if (rawEmail.length() > 254 || email.length() > 254 || hasSpace || !hasAddressParts) {
             fields.put("email", "Enter a valid email address.");
         }
         return email;
